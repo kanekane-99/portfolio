@@ -1,0 +1,182 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("font/InstrumentSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/*
+  Tutta la pagina è disegnata su una griglia in "unità" (--u) e si ingrandisce
+  con la finestra, come su Readymag. Ogni elemento ha:
+  --x / --y = posizione, --w / --h = dimensioni.
+  Larghezza della griglia: computer 1350, tablet 767, telefono 320.
+*/
+:root { --u: calc(100vw / 1350); --page: 3745; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* dynamic-range-limit: i video HDR farebbero sembrare grigio il bianco dei testi */
+html { background: #fff; dynamic-range-limit: standard; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  position: relative;
+  height: calc(var(--page) * var(--u));
+  overflow-x: clip;
+  color: #000;
+  font: 600 calc(12 * var(--u)) / 1 "Instrument Sans", Arial, sans-serif;
+  letter-spacing: calc(-.2 * var(--u));
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2 { font: inherit; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid; outline-offset: 2px; }
+
+/* Testi: fondo bianco, così restano leggibili sopra gli sfondi */
+.cap, .box, .zone { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
+.cap { white-space: pre-wrap; width: max-content; }
+.cap > *, .who > *, .contacts > * { width: max-content; max-width: 100%; background: #fff; }
+.cap > * + *, .who > * + *, .contacts > * + * { margin-top: calc(-1 * var(--u)); }
+p.cap { background: #fff; }
+#t-cd > p, #t-comodino > h2 + p { margin-top: 0; }
+
+/* Le zone servono solo a misurare: non devono bloccare tocchi e scorrimento */
+.zone { pointer-events: none; }
+#riviste { display: contents; }
+
+/* Immagini e video */
+.box, .zone { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.box { overflow: hidden; }
+.box > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Niente menu "Salva immagine" con la pressione prolungata su iPhone e iPad */
+.box, .zone, .bg, .box > * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* Leggero zoom: nasconde gli angoli neri del video */
+#taramap video { transform: scale(1.02); }
+/* Ritagli delle due foto del CD */
+#cd-1 img { position: absolute; width: 133.87%; height: auto; left: -16.87%; top: -28.92%; }
+#cd-2 img { position: absolute; width: 133.87%; height: auto; left: -16.69%; top: -51.52%; }
+
+.slides { background: #000; }
+.slides img { position: absolute; inset: 0; object-fit: contain; opacity: 0; transition: opacity .5s; }
+.slides img.on { opacity: 1; }
+
+/* Sfondi a tutto schermo */
+.bg { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease-in-out; pointer-events: none; }
+.bg.on { opacity: 1; }
+.bg > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+#bg-taramap, #bg-riviste { right: auto; bottom: auto; left: calc(-10.2 * var(--u)); top: calc(-99 * var(--u)); width: calc(1361 * var(--u)); height: max(calc(908 * var(--u)), calc(100vh + 99 * var(--u))); }
+#bg-cd { right: auto; bottom: auto; left: calc(-11 * var(--u)); top: 0; width: calc(1362 * var(--u)); height: max(calc(1328 * var(--u)), 100vh); transition-duration: .3s; }
+
+/* Colonna con nome, bio e contatti */
+aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(8 * var(--u)), calc(50vh - 362.9 * var(--u))); width: calc(321 * var(--u)); }
+.bio { margin-top: calc(16.7 * var(--u)); background: #fff; }
+.bio p + p { padding-top: calc(8 * var(--u)); }
+.contacts { margin-top: calc(19 * var(--u)); }
+
+/* ---------- Computer ---------- */
+#t-taramap   { --x: 20;  --y: 8; }
+#taramap, #z-taramap { --x: 20; --y: 40; --w: 870; --h: 476; }
+#t-riviste   { --x: 20;  --y: 560; }
+#riviste-1   { --x: 20;  --y: 591;    --w: 320; --h: 560; }
+#riviste-2   { --x: 350; --y: 591;    --w: 320; --h: 560; }
+#riviste-3   { --x: 680; --y: 591;    --w: 320; --h: 560; }
+#z-riviste   { --x: 0;   --y: 591;    --w: 1000; --h: 592; }
+#t-anystudio { --x: 20;  --y: 1201; }
+#anystudio   { --x: 20;  --y: 1232;   --w: 320; --h: 400; }
+#t-multiform { --x: 350; --y: 1201; }
+#multiform   { --x: 350; --y: 1232;   --w: 320; --h: 453; }
+#t-cgi       { --x: 680; --y: 1201; }
+#cgi         { --x: 680; --y: 1232;   --w: 320; --h: 384; }
+#z-berlino   { --x: 0;   --y: 1193;   --w: 1000; --h: 500; }
+#t-cd        { --x: 20;  --y: 1727; }
+#cd-1        { --x: 20;  --y: 1760;   --w: 650; --h: 368; }
+#cd-2        { --x: 20;  --y: 2128;   --w: 650; --h: 296; }
+#z-cd        { --x: 20;  --y: 1712;   --w: 980; --h: 712; }
+#t-hellerau  { --x: 680; --y: 1729; }
+#hellerau    { --x: 680; --y: 1760;   --w: 320; --h: 520; }
+#t-comodino  { --x: 20;  --y: 2472.7; }
+#comodino    { --x: 20;  --y: 2517.1; --w: 871; --h: 584; }
+#t-exhibited { --x: 20;  --y: 3109.1; }
+#z-comodino  { --x: 20;  --y: 2465;   --w: 871; --h: 664; }
+#t-guided    { --x: 20;  --y: 3166.1; }
+#guided      { --x: 20;  --y: 3197.1; --w: 540; --h: 304; }
+#z-guided    { --x: 20;  --y: 3158;   --w: 540; --h: 351; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  :root { --u: calc(100vw / 767); --page: 2754; }
+  #bg-taramap, #bg-riviste, #bg-cd { inset: 0; width: 100%; height: 100%; }
+  aside { position: absolute; left: calc(520 * var(--u)); top: calc(16 * var(--u)); width: calc(228 * var(--u)); }
+  .bio { margin-top: calc(10 * var(--u)); }
+
+  #t-taramap   { --x: 20;  --y: 16; }
+  #taramap, #z-taramap { --x: 20; --y: 47; --w: 479; --h: 262; }
+  #t-riviste   { --x: 20;  --y: 349; }
+  #riviste-1   { --x: 20;  --y: 380;  --w: 156; --h: 274; }
+  #riviste-2   { --x: 181; --y: 380;  --w: 156; --h: 274; }
+  #riviste-3   { --x: 343; --y: 380;  --w: 156; --h: 274; }
+  #z-riviste   { --x: 0;   --y: 341;  --w: 519; --h: 328; }
+  #t-anystudio { --x: 23;  --y: 670; }
+  #anystudio   { --x: 23;  --y: 701;  --w: 226; --h: 283; }
+  #t-multiform { --x: 269; --y: 670; }
+  #multiform   { --x: 269; --y: 696;  --w: 230; --h: 326; }
+  #t-cgi       { --x: 23;  --y: 1037; }
+  #cgi         { --x: 23;  --y: 1069; --w: 227; --h: 272; }
+  #t-hellerau  { --x: 269; --y: 1037; }
+  #hellerau    { --x: 269; --y: 1068; --w: 230; --h: 374; }
+  #t-cd        { --x: 23;  --y: 1461; }
+  #cd-1        { --x: 20;  --y: 1494; --w: 480; --h: 270; }
+  #cd-2        { --x: 20;  --y: 1764; --w: 480; --h: 217; }
+  /* CGI e HELLERAU sono affiancati: il cambio di sfondo è a metà della riga */
+  #z-berlino   { --x: 0;   --y: 669;  --w: 519; --h: 571; }
+  #z-cd        { --x: 0;   --y: 1240; --w: 519; --h: 752; }
+  #z-comodino  { --x: 0;   --y: 1992; --w: 519; --h: 403; }
+  #z-guided    { --x: 0;   --y: 2395; --w: 519; --h: 320; }
+  #t-comodino  { --x: 20;  --y: 2002; }
+  #comodino    { --x: 20;  --y: 2044; --w: 479; --h: 321; }
+  #t-exhibited { --x: 20;  --y: 2373; }
+  #t-guided    { --x: 20;  --y: 2405; }
+  #guided      { --x: 20;  --y: 2437; --w: 479; --h: 270; }
+}
+
+/* ---------- Telefono ---------- */
+@media (max-width: 767px) {
+  :root { --u: calc(100vw / 320); --page: 3225; }
+  .cap { max-width: calc(280 * var(--u)); }
+  /* Nome in alto e contatti in basso restano fissi, la bio è in fondo alla pagina */
+  aside { display: contents; }
+  .who, .contacts { position: fixed; z-index: 1; margin: 0; width: calc(280 * var(--u)); }
+  .who { left: calc(21 * var(--u)); top: calc(8 * var(--u)); }
+  .contacts { left: calc(19.5 * var(--u)); bottom: calc(17.7 * var(--u)); }
+  .bio { position: absolute; margin: 0; left: calc(23 * var(--u)); top: calc(2851 * var(--u)); width: calc(277 * var(--u)); }
+
+  #t-taramap   { --x: 20;  --y: 40; }
+  #taramap, #z-taramap { --x: 20; --y: 75; --w: 280; --h: 153.2; }
+  #t-riviste   { --x: 20;  --y: 264; }
+  /* Fila orizzontale: video larghi come i poster, si scorre col dito */
+  #riviste {
+    position: absolute; left: 0; top: calc(311 * var(--u)); width: 100%;
+    display: flex; gap: calc(10 * var(--u)); padding: 0 calc(57 * var(--u));
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  #riviste::-webkit-scrollbar { display: none; }
+  #riviste .box { --w: 203; --h: 355; position: relative; left: auto; top: auto; flex: none; }
+  #z-riviste   { --x: 0;   --y: 264;  --w: 320; --h: 411; }
+  #z-berlino   { --x: 0;   --y: 675;  --w: 320; --h: 943; }
+  #t-anystudio { --x: 20;  --y: 683; }
+  #anystudio   { --x: 57;  --y: 714;  --w: 203; --h: 254; }
+  #t-multiform { --x: 20;  --y: 987; }
+  #multiform   { --x: 57;  --y: 1019;  --w: 203; --h: 287; }
+  #t-cgi       { --x: 20;  --y: 1323; }
+  #cgi         { --x: 52;  --y: 1355; --w: 208; --h: 250; }
+  #t-hellerau  { --x: 20;  --y: 1626; }
+  #hellerau    { --x: 52;  --y: 1656; --w: 211; --h: 343; }
+  #t-cd        { --x: 20;  --y: 2019; }
+  #cd-1        { --x: 20;  --y: 2051; --w: 276; --h: 156; }
+  #cd-2        { --x: 20;  --y: 2207; --w: 276; --h: 126; }
+  #z-cd        { --x: 0;   --y: 1618; --w: 320; --h: 721; }
+  #z-comodino  { --x: 0;   --y: 2339; --w: 320; --h: 273; }
+  #z-guided    { --x: 0;   --y: 2612; --w: 320; --h: 223; }
+  #t-comodino  { --x: 20;  --y: 2347; }
+  #comodino    { --x: 20;  --y: 2387; --w: 280; --h: 188; }
+  #t-exhibited { --x: 20;  --y: 2579; }
+  #t-guided    { --x: 20;  --y: 2627; }
+  #guided      { --x: 20;  --y: 2661; --w: 280; --h: 158; }
+}
