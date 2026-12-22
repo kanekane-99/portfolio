@@ -4,8 +4,30 @@ const playVisible = new IntersectionObserver(entries => {
     if (isIntersecting) target.play().catch(() => {});
     else target.pause();
   }
-}, { rootMargin: '200px 0px' });
+});
 document.querySelectorAll('.box video').forEach(v => playVisible.observe(v));
+
+// Precaricamento: quando il primo video è partito, si preparano gli sfondi e
+// l'inizio dei video a meno di una schermata di distanza, senza rubare banda
+function prepare(el) {
+  if (el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; }
+  else if (el.tagName === 'VIDEO') el.preload = 'metadata';
+}
+const preloadNear = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    prepare(target.dataset.bg ? document.getElementById(target.dataset.bg).firstElementChild : target);
+    preloadNear.unobserve(target);
+  }
+}, { rootMargin: '100% 0px' });
+let preloading = false;
+function startPreload() {
+  if (preloading) return;
+  preloading = true;
+  document.querySelectorAll('.box video, .box iframe, .zone').forEach(el => preloadNear.observe(el));
+}
+document.addEventListener('playing', startPreload, { capture: true, once: true });
+addEventListener('scroll', startPreload, { passive: true, once: true }); // anche se i video non possono partire da soli
 
 // Slideshow: un'immagine ogni 2 secondi (1,5 fermi + 0,5 di dissolvenza)
 document.querySelectorAll('.slides').forEach(box => {
@@ -23,6 +45,7 @@ const zones = [...document.querySelectorAll('.zone')];
 let current = null;
 function toggle(zone, on) {
   const bg = document.getElementById(zone.dataset.bg);
+  if (on) prepare(bg.firstElementChild); // se non era ancora stato precaricato
   bg.classList.toggle('on', on);
   const video = bg.querySelector('video');
   if (video) on ? video.play().catch(() => {}) : video.pause();
@@ -47,7 +70,10 @@ if (matchMedia('(hover: hover)').matches) {
     const r = z.getBoundingClientRect();
     return mouse.x >= r.left && mouse.x < r.right && mouse.y >= r.top && mouse.y < r.bottom;
   }) || null);
-  addEventListener('mousemove', e => { mouse = { x: e.clientX, y: e.clientY }; queue(); }, { passive: true });
+  // mouseover serve per il player YouTube, che non trasmette i movimenti del mouse
+  for (const type of ['mousemove', 'mouseover']) {
+    addEventListener(type, e => { mouse = { x: e.clientX, y: e.clientY }; queue(); }, { passive: true });
+  }
   document.documentElement.addEventListener('mouseleave', () => { mouse = null; queue(); });
 } else {
   // Attiva la zona che si trova sulla "linea di lettura". In cima alla pagina la

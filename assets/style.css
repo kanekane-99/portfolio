@@ -45,6 +45,7 @@ p.cap { background: #fff; }
 .box, .zone { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
 .box { overflow: hidden; }
 .box > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.box iframe { border: 0; }
 /* Niente menu "Salva immagine" con la pressione prolungata su iPhone e iPad */
 .box, .zone, .bg, .box > * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 /* Leggero zoom: nasconde gli angoli neri del video */
