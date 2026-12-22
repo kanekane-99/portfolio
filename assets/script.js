@@ -40,6 +40,36 @@ document.querySelectorAll('.slides').forEach(box => {
   }, 2000);
 });
 
+// Sfondi su computer: lo stesso video è affiancato due volte, così viene ingrandito
+// la metà. Il secondo parte quando il primo è arrivato a TWIN_DELAY secondi.
+const TWIN_DELAY = 1;
+const wide = matchMedia('(min-width: 1024px)');
+function playBg(bg) {
+  const [first, twin] = bg.children;
+  first.play().catch(() => {});
+  if (twin && wide.matches && (twin.currentTime > 0 || first.currentTime >= TWIN_DELAY)) twin.play().catch(() => {});
+}
+function pauseBg(bg) {
+  for (const video of bg.children) video.pause();
+}
+function addTwins() {
+  for (const bg of document.querySelectorAll('.bg')) {
+    if (wide.matches && bg.children.length === 1) {
+      const first = bg.firstElementChild;
+      const twin = first.cloneNode(true);
+      twin.muted = true;
+      twin.preload = 'none';
+      bg.append(twin);
+      first.addEventListener('timeupdate', () => {
+        if (twin.paused && !first.paused) playBg(bg);
+      });
+    }
+    if (!wide.matches && bg.children[1]) bg.children[1].pause();
+  }
+}
+addTwins();
+wide.addEventListener('change', addTwins);
+
 // Sfondi: col mouse si attivano al passaggio, sugli schermi touch scorrendo
 const zones = [...document.querySelectorAll('.zone')];
 let current = null;
@@ -47,8 +77,7 @@ function toggle(zone, on) {
   const bg = document.getElementById(zone.dataset.bg);
   if (on) prepare(bg.firstElementChild); // se non era ancora stato precaricato
   bg.classList.toggle('on', on);
-  const video = bg.querySelector('video');
-  if (video) on ? video.play().catch(() => {}) : video.pause();
+  on ? playBg(bg) : pauseBg(bg);
 }
 function activate(next) {
   if (next === current) return;

@@ -62,7 +62,14 @@ p.cap { background: #fff; }
 .bg { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease-in-out; pointer-events: none; }
 .bg.on { opacity: 1; }
 .bg > * { display: block; width: 100%; height: 100%; object-fit: cover; }
-#bg-taramap, #bg-riviste { right: auto; bottom: auto; left: calc(-10.2 * var(--u)); top: calc(-99 * var(--u)); width: calc(1361 * var(--u)); height: max(calc(908 * var(--u)), calc(100vh + 99 * var(--u))); }
+/* Computer: due video affiancati (il secondo lo aggiunge script.js). Altrove uno solo */
+.bg > * + * { display: none; }
+@media (min-width: 1024px) {
+  .bg { display: flex; }
+  .bg > * { flex: 1 1 0; min-width: 0; }
+  .bg > * + * { display: block; transform: scaleX(-1); } /* specchiato: al centro le due immagini combaciano */
+}
+#bg-montagna { right: auto; bottom: auto; left: 0; top: calc(-99 * var(--u)); width: 100%; height: max(calc(908 * var(--u)), calc(100vh + 99 * var(--u))); }
 
 /* Colonna con nome, bio e contatti */
 aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(8 * var(--u)), calc(50vh - 362.9 * var(--u))); width: calc(321 * var(--u)); }
@@ -100,7 +107,7 @@ aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
   :root { --u: calc(100vw / 767); --page: 2754; }
-  #bg-taramap, #bg-riviste { inset: 0; width: 100%; height: 100%; }
+  #bg-montagna { inset: 0; width: 100%; height: 100%; }
   aside { position: absolute; left: calc(520 * var(--u)); top: calc(16 * var(--u)); width: calc(228 * var(--u)); }
   .bio { margin-top: calc(10 * var(--u)); }
 
