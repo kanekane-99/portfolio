@@ -63,7 +63,6 @@ p.cap { background: #fff; }
 .bg.on { opacity: 1; }
 .bg > * { display: block; width: 100%; height: 100%; object-fit: cover; }
 #bg-taramap, #bg-riviste { right: auto; bottom: auto; left: calc(-10.2 * var(--u)); top: calc(-99 * var(--u)); width: calc(1361 * var(--u)); height: max(calc(908 * var(--u)), calc(100vh + 99 * var(--u))); }
-#bg-cd { right: auto; bottom: auto; left: calc(-11 * var(--u)); top: 0; width: calc(1362 * var(--u)); height: max(calc(1328 * var(--u)), 100vh); transition-duration: .3s; }
 
 /* Colonna con nome, bio e contatti */
 aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(8 * var(--u)), calc(50vh - 362.9 * var(--u))); width: calc(321 * var(--u)); }
@@ -85,25 +84,23 @@ aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(
 #multiform   { --x: 350; --y: 1232;   --w: 320; --h: 453; }
 #t-cgi       { --x: 680; --y: 1201; }
 #cgi         { --x: 680; --y: 1232;   --w: 320; --h: 384; }
-#z-berlino   { --x: 0;   --y: 1193;   --w: 1000; --h: 500; }
+#z-berlino   { --x: 0;   --y: 1193;   --w: 1000; --h: 1272; }
 #t-cd        { --x: 20;  --y: 1727; }
 #cd-1        { --x: 20;  --y: 1760;   --w: 650; --h: 368; }
 #cd-2        { --x: 20;  --y: 2128;   --w: 650; --h: 296; }
-#z-cd        { --x: 20;  --y: 1712;   --w: 980; --h: 712; }
 #t-hellerau  { --x: 680; --y: 1729; }
 #hellerau    { --x: 680; --y: 1760;   --w: 320; --h: 520; }
 #t-comodino  { --x: 20;  --y: 2472.7; }
 #comodino    { --x: 20;  --y: 2517.1; --w: 871; --h: 584; }
 #t-exhibited { --x: 20;  --y: 3109.1; }
-#z-comodino  { --x: 20;  --y: 2465;   --w: 871; --h: 664; }
+#z-comodino  { --x: 20;  --y: 2465;   --w: 871; --h: 1280; }
 #t-guided    { --x: 20;  --y: 3166.1; }
 #guided      { --x: 20;  --y: 3197.1; --w: 540; --h: 304; }
-#z-guided    { --x: 20;  --y: 3158;   --w: 540; --h: 351; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
   :root { --u: calc(100vw / 767); --page: 2754; }
-  #bg-taramap, #bg-riviste, #bg-cd { inset: 0; width: 100%; height: 100%; }
+  #bg-taramap, #bg-riviste { inset: 0; width: 100%; height: 100%; }
   aside { position: absolute; left: calc(520 * var(--u)); top: calc(16 * var(--u)); width: calc(228 * var(--u)); }
   .bio { margin-top: calc(10 * var(--u)); }
 
@@ -125,11 +122,8 @@ aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(
   #t-cd        { --x: 23;  --y: 1461; }
   #cd-1        { --x: 20;  --y: 1494; --w: 480; --h: 270; }
   #cd-2        { --x: 20;  --y: 1764; --w: 480; --h: 217; }
-  /* CGI e HELLERAU sono affiancati: il cambio di sfondo è a metà della riga */
-  #z-berlino   { --x: 0;   --y: 669;  --w: 519; --h: 571; }
-  #z-cd        { --x: 0;   --y: 1240; --w: 519; --h: 752; }
-  #z-comodino  { --x: 0;   --y: 1992; --w: 519; --h: 403; }
-  #z-guided    { --x: 0;   --y: 2395; --w: 519; --h: 320; }
+  #z-berlino   { --x: 0;   --y: 669;  --w: 519; --h: 1323; }
+  #z-comodino  { --x: 0;   --y: 1992; --w: 519; --h: 762; }
   #t-comodino  { --x: 20;  --y: 2002; }
   #comodino    { --x: 20;  --y: 2044; --w: 479; --h: 321; }
   #t-exhibited { --x: 20;  --y: 2373; }
@@ -160,7 +154,7 @@ aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(
   #riviste::-webkit-scrollbar { display: none; }
   #riviste .box { --w: 203; --h: 355; position: relative; left: auto; top: auto; flex: none; }
   #z-riviste   { --x: 0;   --y: 264;  --w: 320; --h: 411; }
-  #z-berlino   { --x: 0;   --y: 675;  --w: 320; --h: 943; }
+  #z-berlino   { --x: 0;   --y: 675;  --w: 320; --h: 1664; }
   #t-anystudio { --x: 20;  --y: 683; }
   #anystudio   { --x: 57;  --y: 714;  --w: 203; --h: 254; }
   #t-multiform { --x: 20;  --y: 987; }
@@ -172,9 +166,7 @@ aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(
   #t-cd        { --x: 20;  --y: 2019; }
   #cd-1        { --x: 20;  --y: 2051; --w: 276; --h: 156; }
   #cd-2        { --x: 20;  --y: 2207; --w: 276; --h: 126; }
-  #z-cd        { --x: 0;   --y: 1618; --w: 320; --h: 721; }
-  #z-comodino  { --x: 0;   --y: 2339; --w: 320; --h: 273; }
-  #z-guided    { --x: 0;   --y: 2612; --w: 320; --h: 223; }
+  #z-comodino  { --x: 0;   --y: 2339; --w: 320; --h: 886; }
   #t-comodino  { --x: 20;  --y: 2347; }
   #comodino    { --x: 20;  --y: 2387; --w: 280; --h: 188; }
   #t-exhibited { --x: 20;  --y: 2579; }
