@@ -46,6 +46,13 @@ p.cap { background: #fff; }
 .box { overflow: hidden; }
 .box > * { display: block; width: 100%; height: 100%; object-fit: cover; }
 .box iframe { border: 0; }
+/* Anteprima di YouTube: tutto il riquadro è un pulsante, con l'avviso in alto */
+.yt { position: relative; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.yt img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.yt-text { position: absolute; left: calc(10 * var(--u)); top: calc(10 * var(--u)); }
+.yt-text > span { display: block; width: max-content; background: #fff; }
+.yt-text > span + span { margin-top: calc(-1 * var(--u)); }
+.yt:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 /* Niente menu "Salva immagine" con la pressione prolungata su iPhone e iPad */
 .box, .zone, .bg, .box > * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 /* Leggero zoom: nasconde gli angoli neri del video */
@@ -70,6 +77,18 @@ p.cap { background: #fff; }
   .bg > * + * { display: block; transform: scaleX(-1); } /* specchiato: al centro le due immagini combaciano */
 }
 #bg-montagna { right: auto; bottom: auto; left: 0; top: calc(-99 * var(--u)); width: 100%; height: max(calc(908 * var(--u)), calc(100vh + 99 * var(--u))); }
+
+/* Privacy Policy: link a fine pagina e finestra bianca */
+#t-privacy, #privacy .close { border: 0; background: #fff; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+#t-privacy:focus-visible, #privacy .close:focus-visible { outline: 2px solid; outline-offset: 2px; }
+#privacy {
+  margin: auto; border: 0; padding: calc(20 * var(--u)); background: #fff; color: #000;
+  width: calc(480 * var(--u)); max-width: calc(100vw - 40 * var(--u)); max-height: calc(100vh - 40 * var(--u)); max-height: calc(100dvh - 40 * var(--u));
+  overflow-y: auto; overscroll-behavior: contain;
+}
+#privacy::backdrop { background: rgb(0 0 0 / .4); }
+#privacy p { margin-top: calc(8 * var(--u)); }
+#privacy .close { position: sticky; top: 0; float: right; }
 
 /* Colonna con nome, bio e contatti */
 aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(8 * var(--u)), calc(50vh - 362.9 * var(--u))); width: calc(321 * var(--u)); }
@@ -103,6 +122,7 @@ aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(
 #z-comodino  { --x: 20;  --y: 2465;   --w: 871; --h: 1280; }
 #t-guided    { --x: 20;  --y: 3166.1; }
 #guided      { --x: 20;  --y: 3197.1; --w: 540; --h: 304; }
+#t-privacy   { --x: 20;  --y: 3725; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
@@ -136,11 +156,12 @@ aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(
   #t-exhibited { --x: 20;  --y: 2373; }
   #t-guided    { --x: 20;  --y: 2405; }
   #guided      { --x: 20;  --y: 2437; --w: 479; --h: 270; }
+  #t-privacy   { --x: 20;  --y: 2729; }
 }
 
 /* ---------- Telefono ---------- */
 @media (max-width: 767px) {
-  :root { --u: calc(100vw / 320); --page: 3225; }
+  :root { --u: calc(100vw / 320); --page: 3237; }
   .cap { max-width: calc(280 * var(--u)); }
   /* Nome in alto e contatti in basso restano fissi, la bio è in fondo alla pagina */
   aside { display: contents; }
@@ -173,10 +194,11 @@ aside { position: fixed; z-index: 1; left: calc(1009 * var(--u)); top: max(calc(
   #t-cd        { --x: 20;  --y: 2019; }
   #cd-1        { --x: 20;  --y: 2051; --w: 276; --h: 156; }
   #cd-2        { --x: 20;  --y: 2207; --w: 276; --h: 126; }
-  #z-comodino  { --x: 0;   --y: 2339; --w: 320; --h: 886; }
+  #z-comodino  { --x: 0;   --y: 2339; --w: 320; --h: 898; }
   #t-comodino  { --x: 20;  --y: 2347; }
   #comodino    { --x: 20;  --y: 2387; --w: 280; --h: 188; }
   #t-exhibited { --x: 20;  --y: 2579; }
   #t-guided    { --x: 20;  --y: 2627; }
   #guided      { --x: 20;  --y: 2661; --w: 280; --h: 158; }
+  #t-privacy   { --x: 23;  --y: 3164; }
 }

@@ -10,8 +10,7 @@ document.querySelectorAll('.box video').forEach(v => playVisible.observe(v));
 // Precaricamento: quando il primo video è partito, si preparano gli sfondi e
 // l'inizio dei video a meno di una schermata di distanza, senza rubare banda
 function prepare(el) {
-  if (el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; }
-  else if (el.tagName === 'VIDEO') el.preload = 'metadata';
+  if (el.tagName === 'VIDEO') el.preload = 'metadata';
 }
 const preloadNear = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
@@ -24,10 +23,34 @@ let preloading = false;
 function startPreload() {
   if (preloading) return;
   preloading = true;
-  document.querySelectorAll('.box video, .box iframe, .zone').forEach(el => preloadNear.observe(el));
+  document.querySelectorAll('.box video, .zone').forEach(el => preloadNear.observe(el));
 }
 document.addEventListener('playing', startPreload, { capture: true, once: true });
 addEventListener('scroll', startPreload, { passive: true, once: true }); // anche se i video non possono partire da soli
+
+// YouTube: il player si carica solo dopo il clic sull'anteprima, che vale come
+// consenso. Prima del clic il sito non contatta Google.
+document.querySelectorAll('.yt').forEach(button => {
+  button.addEventListener('click', () => {
+    const player = document.createElement('iframe');
+    player.title = button.dataset.title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.src = button.dataset.src;
+    button.replaceWith(player);
+    player.focus();
+  });
+});
+
+// Privacy Policy: si chiude con Close, con Esc o cliccando fuori dal rettangolo
+const privacy = document.getElementById('privacy');
+document.getElementById('t-privacy').addEventListener('click', () => { privacy.showModal(); privacy.scrollTop = 0; });
+privacy.querySelector('.close').addEventListener('click', () => privacy.close());
+privacy.addEventListener('click', e => {
+  const r = privacy.getBoundingClientRect();
+  if (e.target === privacy && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) privacy.close();
+});
 
 // Slideshow: un'immagine ogni 2 secondi (1,5 fermi + 0,5 di dissolvenza)
 document.querySelectorAll('.slides').forEach(box => {

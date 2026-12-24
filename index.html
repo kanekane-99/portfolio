@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erica Londero</title>
 <meta name="description" content="Graphic designer freelance">
-<!-- Chiede alle AI di non usare i materiali. Non blocca Google. -->
+<!-- Blocco materiali -->
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <link rel="preload" href="assets/font/InstrumentSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-<!-- Sfondi a tutto schermo, attivati dalle zone .zone più sotto -->
+<!-- Sfondi a tutto schermo -->
 <div class="bg" id="bg-montagna" aria-hidden="true"><video poster="assets/video/montagna.jpg" muted loop playsinline preload="none"><source media="(min-width: 1024px)" src="assets/video/montagna-hd.mp4" type="video/mp4; codecs=&quot;hvc1.1.6.L123.B0&quot;"><source src="assets/video/montagna.mp4" type="video/mp4"></video></div>
 <div class="bg" id="bg-berlino" aria-hidden="true"><video poster="assets/video/berlino.jpg" muted loop playsinline preload="none"><source media="(min-width: 1024px)" src="assets/video/berlino-hd.mp4" type="video/mp4; codecs=&quot;hvc1.1.6.L123.B0&quot;"><source src="assets/video/berlino.mp4" type="video/mp4"></video></div>
 <div class="bg" id="bg-venezia" aria-hidden="true"><video poster="assets/video/venezia.jpg" muted loop playsinline preload="none"><source media="(min-width: 1024px)" src="assets/video/venezia-hd.mp4" type="video/mp4; codecs=&quot;hvc1.1.6.L123.B0&quot;"><source src="assets/video/venezia.mp4" type="video/mp4"></video></div>
@@ -32,6 +32,7 @@
   <div class="contacts">
     <p>Get in touch: <a href="mailto:ericalondero99@gmail.com">ericalondero99@gmail.com</a></p>
     <p>IG <a href="https://www.instagram.com/kanerrrva/" target="_blank" rel="noopener">@kanerrrva</a></p>
+     <p>P.IVA 03197510302</p>
   </div>
 </aside>
 
@@ -40,7 +41,7 @@
   <div class="box" id="taramap"><video poster="assets/video/taramap.jpg" muted loop playsinline preload="auto" aria-label="TARAMAP, interactive map"><source media="(min-width: 1024px)" src="assets/video/taramap-hd.mp4" type="video/mp4"><source src="assets/video/taramap.mp4" type="video/mp4"></video></div>
 
   <div class="cap" id="t-riviste"><h2>Grafica delle riviste italiane sul cinema militante e underground (1961—76)</h2><p>Editorial design, 2025</p></div>
-  <!-- Su telefono è una fila che scorre in orizzontale -->
+  <!-- mobile horizontal scroll -->
   <div id="riviste">
   <div class="box" id="riviste-1"><video src="assets/video/riviste-1.mp4" poster="assets/video/riviste-1.jpg" muted loop playsinline preload="none"></video></div>
   <div class="box" id="riviste-2"><video src="assets/video/riviste-2.mp4" poster="assets/video/riviste-2.jpg" muted loop playsinline preload="none"></video></div>
@@ -82,13 +83,33 @@
   <p class="cap" id="t-exhibited">Exhibited at: Neologia Graphic Days (Turin, Italy)  ⁄  Fedrigoni TOP Awards (Paris, France)</p>
 
   <div class="cap" id="t-guided"><h2>Guided by Angels (Amyl and The Sniffers)</h2><p>Motion Design, 2025</p></div>
-  <div class="box" id="guided"><iframe data-src="https://www.youtube-nocookie.com/embed/VN6krG-xgH8?rel=0&playsinline=1" title="Guided by Angels, Amyl and The Sniffers" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <!-- Privacy: il player YouTube si carica solo dopo il clic (script.js). Prima, nessun contatto con Google -->
+  <div class="box" id="guided"><button type="button" class="yt" data-src="https://www.youtube-nocookie.com/embed/VN6krG-xgH8?rel=0&amp;playsinline=1&amp;autoplay=1" data-title="Guided by Angels, Amyl and The Sniffers">
+    <img src="assets/video/guided.jpg" alt="Guided by Angels, Amyl and The Sniffers" loading="lazy">
+    <span class="yt-text"><span>▶&#xFE0E; Play video</span> <span>By clicking, you agree to load YouTube</span> <span>(Google), which may collect your data</span> <span>and use cookies.</span></span>
+  </button></div>
+
+  <button type="button" class="cap" id="t-privacy" aria-haspopup="dialog">Privacy Policy</button>
 
   <div class="zone" id="z-taramap" data-bg="bg-montagna"></div>
   <div class="zone" id="z-riviste" data-bg="bg-montagna"></div>
   <div class="zone" id="z-berlino" data-bg="bg-berlino"></div>
   <div class="zone" id="z-comodino" data-bg="bg-venezia"></div>
 </main>
+
+<!-- "Privacy Policy" a fine pagina. Se cambia il testo, aggiornare la data -->
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <button type="button" class="close">Close</button>
+  <h2 id="privacy-title">Privacy Policy</h2>
+  <p>Last updated: 24 December 2026</p>
+  <p><u>Who is responsible:</u><br>Erica Londero, Udine (IT), <a href="mailto:ericalondero99@gmail.com">ericalondero99@gmail.com</a></p>
+  <p><u>This website:</u><br>It has no cookies of its own, no analytics, no advertising and no forms. Fonts are stored on the website itself.</p>
+  <p><u>Hosting:</u><br>The website is hosted on GitHub Pages (GitHub, Inc., USA). GitHub records visitors’ IP addresses for security purposes. Legal basis: legitimate interest in a safe, working website. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener"><u>GitHub privacy statement</u></a></p>
+  <p><u>YouTube video:</u><br>One video is hosted on YouTube (Google). It loads only if you click on it. Google then receives your IP address and may use cookies or similar technologies. Legal basis: your consent. To withdraw it, reload the page and delete the cookies in your browser. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"><u>Google privacy policy</u></a></p>
+  <p><u>Emails:</u><br>If you write to me, I use your address and message only to reply and to manage any work together. Emails are handled through Gmail (Google) and kept only as long as needed for this, or as required by law. Legal basis: steps before a contract, or legitimate interest in replying.</p>
+  <p><u>Data outside the EU:</u><br>GitHub and Google may process data in the USA, under the safeguards provided by the GDPR.</p>
+  <p><u>Your rights:</u><br>You can ask me for access to your data, its correction, deletion or portability, and you can restrict or object to its use. Write to the email above. You can also complain to the Italian data protection authority: <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener"><u>garanteprivacy.it</u></a></p>
+</dialog>
 
 <script src="assets/script.js"></script>
 </body>
